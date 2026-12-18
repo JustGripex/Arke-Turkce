@@ -38,7 +38,7 @@ Windows'unuz Türkçeyse Arke kendiliğinden Türkçe açılır. Değilse **Ayar
 | | Resmi Arke | Arke Türkçe |
 | --- | --- | --- |
 | Arayüz dili | 15 dil, Türkçe yok | Aynı 15 dil + **Türkçe** |
-| Kod | — | Resmi sürümle aynı; yalnızca çeviri dosyaları, dil listesindeki Türkçe satırı ve README'ler eklendi |
+| Kod | — | Resmi sürümle aynı; eklenenler: çeviriler, dil listesindeki Türkçe satırı, Türkçe kurulum sihirbazı, bu fork'u gösteren "Kaynak kod" bağlantısı, README'ler ve yayın iş akışı |
 | Otomatik güncelleme | Açık | **Kapalı** (resmi güncelleme Türkçeyi silmesin diye); yeni sürümde bu fork güncellenir |
 | Temel sürüm | 0.14.0 | 0.14.0 |
 
@@ -61,10 +61,49 @@ birkaç commit'ten ibaret. [Resmi projeyle karşılaştır](https://github.com/K
 Özellikler, ölçümler ve ayrıntılar için resmi projenin [İngilizce README'sine](README.md) ve
 [belgelerine](docs/README.md) bakın.
 
-## Kurulum
+## İndir
 
-Bu fork şimdilik kaynak koddan derlenerek kullanılır. Derlemek, exe'nin içinde tam olarak bu
-depodaki kodun olduğunu bilmenin de en kesin yoludur.
+<div align="center">
+
+| | x64 | ARM64 |
+| --- | --- | --- |
+| **Kurulum** | [arke-turkce-setup.exe](https://github.com/JustGripex/Arke-Turkce/releases/latest/download/arke-turkce-setup.exe) | [arke-turkce-arm64-setup.exe](https://github.com/JustGripex/Arke-Turkce/releases/latest/download/arke-turkce-arm64-setup.exe) |
+| **Taşınabilir** | [arke-turkce.exe](https://github.com/JustGripex/Arke-Turkce/releases/latest/download/arke-turkce.exe) | [arke-turkce-arm64.exe](https://github.com/JustGripex/Arke-Turkce/releases/latest/download/arke-turkce-arm64.exe) |
+
+Hangisi olduğundan emin değilseniz: çoğu bilgisayar x64'tür. · [Tüm sürümler](https://github.com/JustGripex/Arke-Turkce/releases)
+
+</div>
+
+- **Kurulum:** Arke'yi Başlat menüsüne ve Ayarlar › Uygulamalar'a ekler; yalnızca sizin hesabınız
+  için (yönetici izni gerekmez) ya da tüm kullanıcılar için. Kurulum sihirbazı Türkçedir.
+  **Resmi Arke kuruluysa onun yerine geçer;** ayarlarınız, sık kullanılanlarınız ve çalışma
+  alanlarınız olduğu gibi kalır.
+- **Taşınabilir:** tek bir exe; istediğiniz klasörden çalışır. Resmi Arke açıksa önce bildirim
+  alanındaki simgesinden tamamen kapatın, yoksa yeni exe açık olana devreder.
+
+Bu dosyalar bu deponun [GitHub Actions iş akışında](.github/workflows/release-tr.yml) derlenir,
+bilgisayarda elle derlenip yüklenmez. Her sürümde SHA-256 değerleri yazar; bir dosyanın bu
+depodan ve bu iş akışından çıktığını [GitHub CLI](https://cli.github.com) ile doğrulayabilirsiniz:
+
+```powershell
+gh attestation verify arke-turkce-setup.exe -R JustGripex/Arke-Turkce
+```
+
+Exe'ler kod imzalı olmadığı için Windows SmartScreen ilk açılışta uyarabilir.
+
+**Yeni sürümlerden haberdar olmak için:** sayfanın üstündeki **Watch › Custom › Releases**.
+Arke Türkçe kendini güncellemez; resmi Arke yeni sürüm çıkardığında bu fork da güncellenip yeni
+sürüm olarak yayınlanır ([nasıl yapıldığı](docs/turkce-surum-guncelleme.md)).
+
+> [!WARNING]
+> Arke Türkçe'yi yalnızca bu depodan alın. Başka sitelerde ya da depolarda dolaşan "Türkçe Arke"
+> exe'lerinin içinde ne olduğu bilinemez; resmi proje de bazı kopyalarda
+> [zararlı yazılım bulunduğunu](https://github.com/Koimsurai/Arke/issues/1034) duyurdu. Arke ilk
+> açılışta yönetici izni istemez; isteyen bir kopyayı çalıştırmayın.
+
+## Kaynaktan derleme
+
+Hazır exe yerine kendiniz derlemek isterseniz.
 
 ### Gerekenler
 
@@ -87,24 +126,10 @@ cargo build --profile release -p arke-app --bin arke --target x86_64-pc-windows-
 İlk derleme bilgisayara göre 15–30 dakika sürebilir. Exe şurada çıkar:
 `target\x86_64-pc-windows-msvc\release\arke.exe`
 
-`ARKE_RELEASES_REPO` tanımlanmadığı için bu exe kendini güncellemez.
-
-### Kullanma
-
-- **Taşınabilir:** `arke.exe`'yi istediğiniz bir klasöre koyup çalıştırın. Resmi Arke açıksa önce
-  bildirim alanındaki simgesinden tamamen kapatın; yoksa yeni exe açık olana devreder.
-- **Kurulu resmi Arke'nin yerine:** Arke'yi kapatın, `C:\Program Files\Arke\arke.exe` (ya da
-  `%LOCALAPPDATA%\Programs\Arke\arke.exe`) dosyasını yedekleyip derlediğiniz `arke.exe` ile
-  değiştirin. Ayarlarınız, sık kullanılanlarınız ve çalışma alanlarınız olduğu gibi kalır. Geri
-  dönmek için yedeği yerine koymanız yeterli.
-
-Exe kod imzalı olmadığı için Windows SmartScreen ilk açılışta uyarabilir.
-
-> [!WARNING]
-> Arke Türkçe'yi yalnızca bu depodan alın. Başka sitelerde ya da depolarda dolaşan "Türkçe Arke"
-> exe'lerinin içinde ne olduğu bilinemez; resmi proje de bazı kopyalarda
-> [zararlı yazılım bulunduğunu](https://github.com/Koimsurai/Arke/issues/1034) duyurdu. Resmi
-> Arke ilk açılışta yönetici izni istemez; isteyen bir kopyayı çalıştırmayın.
+`ARKE_RELEASES_REPO` tanımlanmadığı için bu exe kendini güncellemez. Kurulu bir Arke'nin yerine
+koymak için Arke'yi kapatıp `C:\Program Files\Arke\arke.exe` (ya da
+`%LOCALAPPDATA%\Programs\Arke\arke.exe`) dosyasını yedekleyin ve derlediğiniz `arke.exe` ile
+değiştirin; geri dönmek için yedeği yerine koymanız yeterli.
 
 ## Çeviri hatası mı gördünüz?
 

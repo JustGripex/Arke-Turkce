@@ -1007,7 +1007,7 @@ whats_new.reopen:
   it: Puoi riaprire questa pagina da Impostazioni › Informazioni e aggiornamenti
   pl: Tę stronę możesz ponownie otworzyć w obszarze Ustawienia › Informacje i aktualizacje
   uk: Цю сторінку можна відкрити знову в розділі Налаштування › Про програму й оновлення
-  tr: Bu sayfayı Ayarlar › Hakkında ve güncellemeler bölümünden yeniden açabilirsiniz
+  tr: Bu sayfayı Ayarlar › Hakkında bölümünden yeniden açabilirsiniz
 whats_new.changelog:
   en: "Full changelog"
   zh-TW: "完整更新紀錄"
@@ -2186,4 +2186,4 @@ welcome.tip:
   it: Puoi riaprire la pagina di benvenuto in Impostazioni › Informazioni e aggiornamenti.
   pl: Stronę powitalną możesz ponownie otworzyć w obszarze Ustawienia › Informacje i aktualizacje.
   uk: Вітальну сторінку можна відкрити знову в розділі Налаштування › Про програму й оновлення.
-  tr: Karşılama sayfasını Ayarlar › Hakkında ve güncellemeler bölümünden yeniden açabilirsiniz.
+  tr: Karşılama sayfasını Ayarlar › Hakkında bölümünden yeniden açabilirsiniz.

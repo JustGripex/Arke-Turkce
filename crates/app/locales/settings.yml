@@ -3540,7 +3540,7 @@ settings.search_default_desc:
   it: Da dove parte una casella di ricerca vuota, in qualunque modo vi si acceda
   pl: Od czego zaczyna się puste pole wyszukiwania, niezależnie od sposobu jego otwarcia
   uk: Звідки починається порожнє поле пошуку, незалежно від способу входу в нього
-  tr: Boş bir arama kutusunun nerede başlayacağı, ona nasıl ulaşırsanız ulaşın
+  tr: Boş arama kutusunun başlangıç kapsamı; nereden açılırsa açılsın
 settings.search_history:
   en: "Put what you open first"
   zh-TW: "常用的排前面"
@@ -4596,7 +4596,7 @@ settings.drag_default:
   it: Trascinando i file senza tasti premuti
   pl: Przeciąganie plików bez wciśniętego klawisza
   uk: Перетягування файлів без натиснутих клавіш
-  tr: Hiçbir tuş basılı değilken dosya sürükleme
+  tr: Tuşa basmadan sürüklerken
 settings.drag_default_explorer:
   en: "Move on the same drive, copy to another"
   zh-TW: "同一磁碟內移動，到其他磁碟則複製"
@@ -4715,7 +4715,7 @@ settings.about:
   it: Informazioni e aggiornamenti
   pl: Informacje i aktualizacje
   uk: Про програму й оновлення
-  tr: Hakkında ve güncellemeler
+  tr: Hakkında
 settings.about_tagline:
   en: A fast file explorer for Windows
   zh-TW: 快速的 Windows 檔案總管

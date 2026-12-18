@@ -1,11 +1,13 @@
 > [!NOTE]
 > **🇹🇷 Arke Türkçe:** Bu depo, Arke'nin **Türkçe arayüzlü, resmi olmayan** bir fork'udur.
-> Türkçe açıklama, derleme ve kurulum için: **[README.tr.md](README.tr.md)**.
-> Aşağıdaki indirme bağlantıları resmi (Türkçesiz) sürüme gider.
+> **Türkçe sürümü indir: [arke-turkce-setup.exe](https://github.com/JustGripex/Arke-Turkce/releases/latest/download/arke-turkce-setup.exe)**
+> · [tüm Türkçe sürümler](https://github.com/JustGripex/Arke-Turkce/releases) · Türkçe açıklama:
+> **[README.tr.md](README.tr.md)**. Aşağıdaki indirme bağlantıları resmi (Türkçesiz) sürüme gider.
 >
 > **Arke Turkish:** an unofficial fork of [Koimsurai/Arke](https://github.com/Koimsurai/Arke) that
-> adds a Turkish user interface; nothing else is changed. See [README.tr.md](README.tr.md). The
-> download links below point to the official release, which has no Turkish.
+> adds a Turkish user interface; nothing else is changed. Turkish builds are on
+> [this fork's releases](https://github.com/JustGripex/Arke-Turkce/releases); the download links
+> below point to the official release, which has no Turkish.
 
 <p align="center"><img src="crates/app/assets/brand/arke.svg" width="96" alt="Arke logo"></p>
 
