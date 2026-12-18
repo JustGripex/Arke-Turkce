@@ -65,11 +65,11 @@
 AppId={{3593FF9D-559F-4CAF-98F5-21A310C846D4}
 AppName=Arke
 AppVersion={#AppVersion}
-AppVerName=Arke {#AppVersion}
-AppPublisher=Arke contributors
-AppPublisherURL=https://github.com/Koimsurai/Arke
-AppSupportURL=https://github.com/Koimsurai/Arke/issues
-AppUpdatesURL=https://github.com/Koimsurai/Arke/releases
+AppVerName=Arke {#AppVersion} (Türkçe)
+AppPublisher=Arke contributors; Türkçe: JustGripex
+AppPublisherURL=https://github.com/JustGripex/Arke-Turkce
+AppSupportURL=https://github.com/JustGripex/Arke-Turkce/issues
+AppUpdatesURL=https://github.com/JustGripex/Arke-Turkce/releases
 VersionInfoVersion={#Copy(AppVersion, 1, Pos("-", AppVersion + "-") - 1)}
 VersionInfoProductName=Arke
 VersionInfoDescription=Arke setup
@@ -84,7 +84,7 @@ MinVersion=10.0.17763
 OutputBaseFilename=arke-{#AppVersion}{#ArchSuffix}-setup
 SetupIconFile=..\crates\app\assets\brand\arke.ico
 UninstallDisplayIcon={app}\arke.exe
-UninstallDisplayName=Arke
+UninstallDisplayName=Arke (Türkçe)
 WizardStyle=modern {#WizardMode}
 WizardSizePercent=100
 WizardImageFile=wizard-100.bmp,wizard-125.bmp,wizard-150.bmp,wizard-175.bmp,wizard-200.bmp
@@ -111,6 +111,7 @@ SetupLogging=yes
 
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 #if ZhTw
 Name: "zhtw"; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
 #endif
@@ -121,10 +122,12 @@ Name: "zhcn"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
 [Messages]
 ; The tasks page starts the install (no Ready page), and its button says so.
 en.SelectTasksLabel2=Select the additional tasks you would like Setup to perform while installing [name], then click Install.
+tr.SelectTasksLabel2=[name] kurulurken yapılmasını istediğiniz ek görevleri seçin, ardından Kur düğmesine tıklayın.
 #if Arch == "arm64"
 ; What Setup says on a PC `ArchitecturesAllowed` leaves out (a Windows too old has a message of its
 ; own). Its usual text blames the version of Windows (#1507).
 en.WindowsVersionNotSupported=This is the ARM64 version of Arke, for Windows PCs with an ARM processor. This PC needs the other one: arke-setup.exe, on the same download page.
+tr.WindowsVersionNotSupported=Bu, Arke'nin ARM işlemcili Windows bilgisayarlar için olan ARM64 sürümüdür. Bu bilgisayar için aynı indirme sayfasındaki diğer kurulum dosyası gerekiyor: arke-setup.exe.
 #if ZhTw
 zhtw.WindowsVersionNotSupported=這是 Arke 的 ARM64 版，給使用 ARM 處理器的 Windows 電腦。這台電腦要用另一個安裝檔：同一個下載頁的 arke-setup.exe。
 #endif
@@ -135,6 +138,7 @@ zhcn.WindowsVersionNotSupported=这是 Arke 的 ARM64 版，给使用 ARM 处理
 
 [CustomMessages]
 en.KeepSettings=Keep your Arke settings, pinned folders and workspaces for next time?
+tr.KeepSettings=Arke ayarlarınız, sabitlediğiniz klasörler ve çalışma alanlarınız bir sonraki kurulum için saklansın mı?
 #if ZhTw
 zhtw.KeepSettings=要保留 Arke 的設定、釘選的資料夾和工作區，下次安裝時繼續使用嗎？
 #endif

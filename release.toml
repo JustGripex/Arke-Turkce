@@ -1,3 +1,5 @@
 # Release settings read by `cargo xtask`.
 # repo: GitHub repo (owner/name) that hosts releases; builds check it for updates.
-repo = "Koimsurai/Arke"
+# Arke Türkçe: empty, so its builds never update themselves (an official update would replace the
+# Turkish build). New versions are published as releases of JustGripex/Arke-Turkce instead.
+repo = ""

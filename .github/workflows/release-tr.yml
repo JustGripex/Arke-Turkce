@@ -1,0 +1,131 @@
+# Arke Türkçe: pushing a tr-v<version>-<n> tag (tr-v0.14.0-1: the first Turkish build of 0.14.0)
+# builds Arke with its Turkish interface on GitHub's runners and publishes a release: the exes and
+# their installers for x64 and ARM64, each with a .sha256, under versioned names and under the
+# fixed names the README's /releases/latest/download/ links use. Every exe has a build provenance
+# attestation: `gh attestation verify <file> -R JustGripex/Arke-Turkce` shows that it came from
+# this workflow and commit. The builds don't update themselves (release.toml has no repo).
+#
+# It uses tr-v* tags, not v*, so the official release workflow (release.yml) never runs here.
+name: release-tr
+
+on:
+  push:
+    tags: ["tr-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        arch: [x64, arm64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: cargo-about
+      - name: add ARM64 target
+        if: matrix.arch == 'arm64'
+        run: rustup target add aarch64-pc-windows-msvc
+      - name: tag matches the version
+        shell: bash
+        run: |
+          version=$(grep -m1 -E '^version = "' Cargo.toml | sed -E 's/^version = "([^"]+)".*/\1/')
+          case "$GITHUB_REF_NAME" in
+            "tr-v$version-"[0-9]*) echo "Arke Türkçe $version ($GITHUB_REF_NAME)" ;;
+            *) echo "::error::tag $GITHUB_REF_NAME doesn't match the version $version (want tr-v$version-<n>)"; exit 1 ;;
+          esac
+      - name: no update repository
+        shell: bash
+        run: |
+          if grep -qE '^repo *= *"[^"]+"' release.toml; then
+            echo "::error::release.toml names a repo: the Turkish build would update itself from it"
+            exit 1
+          fi
+      # The installers (installer/arke.iss) need Inno Setup 6.7.4 or later (#406).
+      - name: install Inno Setup
+        uses: ./.github/actions/install-inno-setup # zizmor: ignore[self-repository] the checkout above is this commit
+      - name: build
+        shell: bash
+        env:
+          ARCH: ${{ matrix.arch }}
+          ARKE_REQUIRE_SETUP: "1"
+        run: |
+          cargo xtask build stable --arch "$ARCH"
+          ls -l dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-${{ matrix.arch }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      - name: fixed names
+        shell: bash
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          version=$(ls arke-*-setup.exe | grep -v arm64 | sed -E 's/^arke-(.+)-setup\.exe$/\1/')
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          copy() { cp "$1" "$2"; sha256sum "$2" > "$2.sha256"; }
+          copy "arke-$version.exe" arke-turkce.exe
+          copy "arke-$version-setup.exe" arke-turkce-setup.exe
+          copy "arke-$version-arm64.exe" arke-turkce-arm64.exe
+          copy "arke-$version-arm64-setup.exe" arke-turkce-arm64-setup.exe
+          ls -l
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*.exe
+      - name: publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd dist
+          {
+            echo "Arke $VERSION, **Türkçe arayüzle**. Resmi [Koimsurai/Arke](https://github.com/Koimsurai/Arke) $VERSION sürümüyle aynı program; yalnızca Türkçe eklendi. Bu sürüm resmi olmayan bir fork'tur ve kendini güncellemez."
+            echo
+            echo "| | x64 | ARM64 |"
+            echo "| --- | --- | --- |"
+            echo "| **Kurulum** | [arke-turkce-setup.exe](https://github.com/$REPO/releases/download/$TAG/arke-turkce-setup.exe) | [arke-turkce-arm64-setup.exe](https://github.com/$REPO/releases/download/$TAG/arke-turkce-arm64-setup.exe) |"
+            echo "| **Taşınabilir** | [arke-turkce.exe](https://github.com/$REPO/releases/download/$TAG/arke-turkce.exe) | [arke-turkce-arm64.exe](https://github.com/$REPO/releases/download/$TAG/arke-turkce-arm64.exe) |"
+            echo
+            echo "Çoğu bilgisayar x64'tür. Resmi Arke kuruluysa kurulum onun yerine geçer; ayarlarınız kalır."
+            echo
+            echo "Bu dosyalar bu deponun GitHub Actions iş akışında derlendi. Doğrulamak için:"
+            echo
+            echo '```'
+            echo "gh attestation verify arke-turkce-setup.exe -R $REPO"
+            echo '```'
+            echo
+            echo "**SHA-256**"
+            echo
+            echo '```'
+            cat ./*.exe.sha256 | sort -k2
+            echo '```'
+          } > release-notes.md
+          files=(arke-*.exe arke-*.exe.sha256 THIRD_PARTY_LICENSES.md)
+          gh release create "$TAG" "${files[@]}" -R "$REPO" --verify-tag \
+            --title "Arke Türkçe $VERSION" --notes-file release-notes.md --latest
