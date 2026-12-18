@@ -7,3 +7,8 @@ See LICENSE for the full text.
 
 If you distribute a modified version, keep this notice and state that you changed it, as section 5
 of the license requires.
+
+Arke Türkçe (https://github.com/JustGripex/Arke-Turkce) is a modified version of Arke, changed
+by JustGripex in December 2026: it adds a Turkish user interface (the `tr` lines of the locale
+files, Turkish in crates/lang, README.tr.md and links to it, and the note at the top of
+README.md). The program's code is otherwise unchanged.
